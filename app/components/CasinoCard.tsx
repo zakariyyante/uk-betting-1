@@ -20,7 +20,7 @@ const RANK_META: Record<number, { accent: string; glow: string; crown: string; l
 
 const SPORT_MARKETS = ['⚽ Football', '🎾 Tennis', '🏀 Basketball', '🏈 NFL', '🎰 Casino'];
 
-export default function CasinoCard({ casino, rank, isOnline = false }: CasinoCardProps) {
+export default function CasinoCard({ casino, rank }: CasinoCardProps) {
   const meta = rank && rank <= 3 ? RANK_META[rank] : null;
 
   const handleClick = () => {

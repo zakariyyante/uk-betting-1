@@ -3,6 +3,7 @@ import Header from './components/Header';
 import Logo from './components/Logo';
 import MobileCasinoModal from './components/MobileCasinoModal';
 import { casinos } from './data/casinos';
+import Image from 'next/image';
 
 type PageProps = {
   searchParams?: Promise<Record<string, string | string[] | undefined>>;
@@ -238,22 +239,22 @@ export default async function Home({ searchParams }: PageProps) {
             </p>
             <div className="flex flex-wrap justify-center items-center gap-4 sm:gap-6">
               <div className="bg-white/[0.04] rounded-xl p-3 border border-emerald-500/12 flex items-center justify-center">
-                <img src="/18plus.png" alt="18+" className="h-10 w-auto object-contain" />
+                <Image src="/18plus.png" alt="18+" width={80} height={40} className="h-10 w-auto object-contain" />
               </div>
               <a href="https://www.gamstop.co.uk" target="_blank" rel="noopener noreferrer"
                 className="bg-white/[0.04] rounded-xl p-3 border border-emerald-500/12 hover:border-amber-400/35 transition-colors flex items-center justify-center"
                 aria-label="Visit GamStop">
-                <img src="/gamestop.png" alt="GamStop" className="h-10 w-auto object-contain" />
+                <Image src="/gamestop.png" alt="GamStop" width={120} height={40} className="h-10 w-auto object-contain" />
               </a>
               <a href="https://www.gambleaware.org" target="_blank" rel="noopener noreferrer"
                 className="bg-white/[0.04] rounded-xl p-3 border border-emerald-500/12 hover:border-amber-400/35 transition-colors flex items-center justify-center"
                 aria-label="Visit GambleAware">
-                <img src="/gambleaware.png" alt="GambleAware" className="h-10 w-auto object-contain" />
+                <Image src="/gambleaware.png" alt="GambleAware" width={160} height={40} className="h-10 w-auto object-contain" />
               </a>
               <a href="https://www.gamcare.org.uk" target="_blank" rel="noopener noreferrer"
                 className="bg-white/[0.04] rounded-xl p-3 border border-emerald-500/12 hover:border-amber-400/35 transition-colors flex items-center justify-center"
                 aria-label="Visit GamCare">
-                <img src="/gamcare.png" alt="GamCare" className="h-10 w-auto object-contain" />
+                <Image src="/gamcare.png" alt="GamCare" width={120} height={40} className="h-10 w-auto object-contain" />
               </a>
             </div>
           </div>
