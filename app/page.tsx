@@ -5,7 +5,7 @@ import MobileCasinoModal from './components/MobileCasinoModal';
 import { casinos } from './data/casinos';
 
 type PageProps = {
-  searchParams?: Record<string, string | string[] | undefined>;
+  searchParams?: Promise<Record<string, string | string[] | undefined>>;
 };
 
 export default async function Home({ searchParams }: PageProps) {
