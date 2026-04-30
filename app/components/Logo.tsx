@@ -4,29 +4,65 @@ interface LogoProps {
 
 export default function Logo({ className = "" }: LogoProps) {
   return (
-    <div className={`flex items-center gap-2.5 ${className}`}>
-      <svg width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Casino logo">
+    <div className={`flex items-center gap-3.5 ${className}`}>
+      {/* Target / bullseye icon */}
+      <svg width="56" height="56" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="UK Betting Masters">
         <defs>
-          <linearGradient id="logoBlue" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#1d4ed8"/>
-            <stop offset="50%" stopColor="#06b6d4"/>
-            <stop offset="100%" stopColor="#3b82f6"/>
-          </linearGradient>
-          <linearGradient id="logoCyan" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#06b6d4"/>
-            <stop offset="100%" stopColor="#8b5cf6"/>
-          </linearGradient>
+          <radialGradient id="innerFill" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#fde68a" />
+            <stop offset="100%" stopColor="#f59e0b" />
+          </radialGradient>
+          <filter id="tglow">
+            <feGaussianBlur stdDeviation="1.5" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
         </defs>
-        <rect x="5" y="5" width="28" height="28" rx="4" transform="rotate(0, 19, 19)" fill="#091428" stroke="url(#logoBlue)" strokeWidth="1.5"/>
-        <path d="M19 8 C19 8, 12 14, 12 18 C12 21, 14 23, 17 22 C15 24, 14 26, 14 27 L24 27 C24 26, 23 24, 21 22 C24 23, 26 21, 26 18 C26 14, 19 8, 19 8Z" fill="url(#logoBlue)"/>
-        <rect x="17" y="29" width="4" height="4" rx="0.5" transform="rotate(45, 19, 31)" fill="url(#logoCyan)"/>
+
+        {/* Outer ring */}
+        <circle cx="24" cy="24" r="22" stroke="#10b981" strokeWidth="1.2" fill="none" opacity="0.5" />
+
+        {/* Mid ring */}
+        <circle cx="24" cy="24" r="15" stroke="#f59e0b" strokeWidth="1.5" fill="none" opacity="0.7" />
+
+        {/* Inner filled circle */}
+        <circle cx="24" cy="24" r="8" fill="url(#innerFill)" filter="url(#tglow)" />
+
+        {/* Center dot */}
+        <circle cx="24" cy="24" r="2.5" fill="#fff" />
+
+        {/* Crosshair — top */}
+        <line x1="24" y1="2" x2="24" y2="9" stroke="#10b981" strokeWidth="1.2" strokeLinecap="round" opacity="0.6" />
+        {/* Crosshair — bottom */}
+        <line x1="24" y1="39" x2="24" y2="46" stroke="#10b981" strokeWidth="1.2" strokeLinecap="round" opacity="0.6" />
+        {/* Crosshair — left */}
+        <line x1="2" y1="24" x2="9" y2="24" stroke="#10b981" strokeWidth="1.2" strokeLinecap="round" opacity="0.6" />
+        {/* Crosshair — right */}
+        <line x1="39" y1="24" x2="46" y2="24" stroke="#10b981" strokeWidth="1.2" strokeLinecap="round" opacity="0.6" />
       </svg>
+
+      {/* Wordmark */}
       <div className="flex flex-col leading-none">
-        <span className="text-[17px] font-extrabold tracking-tight gold-text">
-          TOP
+        <span className="text-[10px] font-black tracking-[0.35em] text-slate-400/60 uppercase mb-0.5">
+          UK Betting
         </span>
-        <span className="text-[10px] font-bold tracking-[0.25em] text-blue-400/70 uppercase">
-          Casinos
+        <span
+          className="text-[27px] font-black tracking-tight leading-none"
+          style={{
+            background: 'linear-gradient(100deg, #10b981 0%, #fcd34d 45%, #f59e0b 65%, #10b981 100%)',
+            backgroundSize: '200% auto',
+            WebkitBackgroundClip: 'text',
+            WebkitTextFillColor: 'transparent',
+            backgroundClip: 'text',
+            animation: 'shimmer 4s linear infinite',
+          }}
+        >
+          MASTERS
+        </span>
+        <span className="text-[8px] font-semibold tracking-[0.22em] text-emerald-500/45 uppercase mt-1">
+          ukbettingmasters.com
         </span>
       </div>
     </div>
